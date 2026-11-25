@@ -2605,6 +2605,19 @@
                         ]
                     },
                     {
+                        "description": "Command+Enter Opens a new Ghostty window",
+                        "manipulators": [
+                            {
+                                "from": {
+                                    "key_code": "return_or_enter",
+                                    "modifiers": { "mandatory": ["command"] }
+                                },
+                                "to": [{ "shell_command": "osascript -e 'tell application \"Ghostty\" to new window'" }],
+                                "type": "basic"
+                            }
+                        ]
+                    },
+                    {
                         "description": "Control+Esc Opens Launchpad",
                         "enabled": false,
                         "manipulators": [
