@@ -1,0 +1,84 @@
+# Partial config: merge into the settings.toml that OmniWM generates.
+# OmniWM rejects an incomplete file, so do not install this one as is.
+# Reference: https://omniwm.app/config/settings-reference/
+
+[workspaceBar]
+hideEmptyWorkspaces = true
+
+[[hotkeys]]
+id = "toggleQuakeTerminal"
+binding = "Command+Escape"
+
+[[hotkeys]]
+id = "focus.left"
+binding = "Command+Left Arrow"
+
+[[hotkeys]]
+id = "focus.down"
+binding = "Command+Down Arrow"
+
+[[hotkeys]]
+id = "focus.up"
+binding = "Command+Up Arrow"
+
+[[hotkeys]]
+id = "focus.right"
+binding = "Command+Right Arrow"
+
+[[hotkeys]]
+id = "move.left"
+binding = "Command+Shift+Left Arrow"
+
+[[hotkeys]]
+id = "move.down"
+binding = "Command+Shift+Down Arrow"
+
+[[hotkeys]]
+id = "move.up"
+binding = "Command+Shift+Up Arrow"
+
+[[hotkeys]]
+id = "move.right"
+binding = "Command+Shift+Right Arrow"
+
+[[hotkeys]]
+id = "focusColumn.0"
+binding = "Command+1"
+
+[[hotkeys]]
+id = "focusColumn.1"
+binding = "Command+2"
+
+[[hotkeys]]
+id = "focusColumn.2"
+binding = "Command+3"
+
+[[hotkeys]]
+id = "focusColumn.3"
+binding = "Command+4"
+
+[[hotkeys]]
+id = "focusColumn.4"
+binding = "Command+5"
+
+[[hotkeys]]
+id = "focusColumn.5"
+binding = "Command+6"
+
+[[hotkeys]]
+id = "focusColumn.6"
+binding = "Command+7"
+
+[[hotkeys]]
+id = "focusColumn.7"
+binding = "Command+8"
+
+[[hotkeys]]
+id = "focusColumn.8"
+binding = "Command+9"
+
+[[hotkeys]]
+id = "focusColumnLast"
+binding = "Command+0"
+
+# Workspaces 1-9 and their Option(+Shift)+1-9 bindings are OmniWM defaults.
