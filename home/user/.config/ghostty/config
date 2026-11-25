@@ -12,9 +12,3 @@ keybind = shift+ctrl+v=paste_from_clipboard
 keybind = shift+ctrl+equal=increase_font_size:1
 keybind = shift+ctrl+minus=decrease_font_size:1
 keybind = shift+ctrl+zero=reset_font_size
-
-# Quick terminal (dropdown)
-quick-terminal-position = top
-quick-terminal-size = 40%,100%
-quick-terminal-animation-duration = 0
-keybind = global:ctrl+escape=toggle_quick_terminal
