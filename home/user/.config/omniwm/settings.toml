@@ -182,8 +182,22 @@ provider = "ghostty"
 widthPercent = 100.0
 
 [routing]
-arrangements = []
-mode = "macOS"
+mode = "custom"
+
+[[routing.arrangements]]
+id = "725A70D9-3C85-4778-B573-94B7FD6505FB"
+
+[[routing.arrangements.monitors]]
+gridColumn = 0
+gridRow = 0
+monitorDisplayUUID = "37D8832A-2D66-02CA-B9F7-8F30A301B230"
+monitorName = "Built-in Retina Display"
+
+[[routing.arrangements.monitors]]
+gridColumn = 1
+gridRow = 0
+monitorDisplayUUID = "F899F1F3-208F-4654-8100-E1A5609DBDA2"
+monitorName = "LF24T35"
 
 [scratchpads]
 
