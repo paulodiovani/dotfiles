@@ -213,7 +213,7 @@ showMenuItems = true
 
 [windowSwitcher]
 commandTab = "activeWorkspace"
-enabled = false
+enabled = true
 optionTab = "allWorkspaces"
 order = "omniLayout"
 scope = "allWorkspaces"

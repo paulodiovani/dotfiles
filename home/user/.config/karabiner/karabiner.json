@@ -702,6 +702,7 @@
                     },
                     {
                         "description": "Option(Alt)+Tab as Switch Application (Command+Tab)",
+                        "enabled": false,
                         "manipulators": [
                             {
                                 "from": {
