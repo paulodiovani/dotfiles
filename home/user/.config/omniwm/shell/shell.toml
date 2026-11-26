@@ -1,0 +1,12 @@
+
+[profiles]
+
+[profiles.default]
+center = []
+leading = ["workspaces"]
+trailing = []
+
+[profiles.default.workspaceBar]
+height = 30
+fullWidth = false
+showAccentHighlights = false

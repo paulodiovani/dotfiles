@@ -201,8 +201,8 @@ weather = true
 [statusBar]
 showAppNames = false
 showIcon = true
-showWorkspaceName = true
-useWorkspaceId = true
+showWorkspaceName = false
+useWorkspaceId = false
 
 [statusMenu]
 hiddenControls = []
@@ -225,7 +225,7 @@ autoHideHideDelayMilliseconds = 0.0
 autoHideRevealDelayMilliseconds = 0.0
 backgroundOpacity = 0.1
 deduplicateAppIcons = false
-enabled = false
+enabled = true
 excludedBundleIDs = []
 fullWidth = false
 fullWidthNotchMode = "rightOfNotch"
@@ -234,7 +234,7 @@ hideEmptyWorkspaces = true
 hideInNativeFullscreen = false
 hoverPreviewsEnabled = true
 notchActiveZoneWidth = 180.0
-notchMode = "moveBelowMenuBar"
+notchMode = "rightOfNotch"
 notificationBadgeRefreshIntervalSeconds = 5.0
 notificationBadges = "off"
 position = "overlappingMenuBar"
@@ -405,6 +405,14 @@ id = "switchWorkspace.8"
 [[hotkeys]]
 binding = "Option+Shift+9"
 id = "moveToWorkspace.8"
+
+[[hotkeys]]
+binding = "Option+0"
+id = "switchWorkspace.9"
+
+[[hotkeys]]
+binding = "Option+Shift+0"
+id = "moveToWorkspace.9"
 
 [[hotkeys]]
 binding = "Unassigned"
@@ -1171,22 +1179,20 @@ name = "5"
 type = "main"
 
 [[workspaces]]
-displayName = "❤️"
 id = "5953F2BF-A378-4266-91B2-287174C4FA4D"
 layoutType = "niri"
 name = "6"
 
 [workspaces.monitorAssignment]
-type = "secondary"
+type = "main"
 
 [[workspaces]]
-displayName = "🚀"
 id = "A7D5E104-6985-4516-8ED5-07F144F2A33D"
 layoutType = "niri"
 name = "7"
 
 [workspaces.monitorAssignment]
-type = "secondary"
+type = "main"
 
 [[workspaces]]
 id = "0E18F6B0-345A-4078-8B21-33641F07A861"
@@ -1203,3 +1209,11 @@ name = "9"
 
 [workspaces.monitorAssignment]
 type = "main"
+
+[[workspaces]]
+id = "F3EDC01E-3778-4240-8BD7-62530E1B01BF"
+layoutType = "niri"
+name = "10"
+
+[workspaces.monitorAssignment]
+type = "secondary"
