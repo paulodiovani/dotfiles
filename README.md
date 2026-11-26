@@ -69,7 +69,8 @@ tinty sync
 
 #### WM, UI tools, and launcher
 
-- aerospace
+- omniwm (WM)
+- aerospace (alternative WM, keep only one)
 - karabiner-elements
 - raycast
 - scroll-reverser
@@ -77,6 +78,9 @@ tinty sync
 #### Extra settings
 
 ```bash
+# move floating windows with Ctrl+Cmd+click and drag anywhere in the window
+defaults write -g NSWindowShouldDragOnGesture -bool true
+
 # fix browserpass use homebrew-installed gpg
 # source: https://github.com/browserpass/browserpass-legacy?tab=readme-ov-file#faq-1
 sudo ln -s /opt/homebrew/bin/gpg /usr/local/bin/gpg

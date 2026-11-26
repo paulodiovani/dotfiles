@@ -1,5 +1,4 @@
 schemaVersion = 5
-appRules = []
 
 [appearance]
 mode = "dark"
@@ -1217,3 +1216,9 @@ name = "10"
 
 [workspaces.monitorAssignment]
 type = "secondary"
+
+[[appRules]]
+bundleId = "com.apple.systempreferences"
+id = "FA641DC8-2637-4AB2-8C2E-DAB480B0F688"
+initialContainerPrimarySpan = 0.3333333333333333
+layout = "tile"
