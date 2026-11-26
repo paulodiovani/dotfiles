@@ -73,16 +73,10 @@ tinty sync
 - karabiner-elements
 - raycast
 - scroll-reverser
-- autoraise
 
 #### Extra settings
 
 ```bash
-# install and start autoraise with EXPERIMENTAL_FOCUS_FIRST flag
-brew tap dimentium/autoraise
-brew install autoraise --with-dexperimental_focus_first
-brew services start autoraise
-
 # fix browserpass use homebrew-installed gpg
 # source: https://github.com/browserpass/browserpass-legacy?tab=readme-ov-file#faq-1
 sudo ln -s /opt/homebrew/bin/gpg /usr/local/bin/gpg
