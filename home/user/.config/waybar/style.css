@@ -15,6 +15,10 @@ window#waybar {
   padding-left: 10px;
 }
 
+#custom-poweroff {
+  margin-right: 6px;
+}
+
 #workspaces {
 }
 
@@ -28,6 +32,18 @@ window#waybar {
 #workspaces button.focused {
   color: #bc7cd8;
   border-top: 2px solid #7F29A5;
+}
+
+#workspaces button .niri-taskbar-btn {
+  padding: 0 2px;
+}
+
+#workspaces button .niri-taskbar-btn image {
+  opacity: 0.6;
+}
+
+#workspaces button .niri-taskbar-btn.focused {
+  background: rgba(255, 255, 255, 0.15);
 }
 
 #mode {

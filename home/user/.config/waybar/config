@@ -49,7 +49,12 @@
     }
   },
   "niri/workspaces": {
-    "all-outputs": false
+    "all-outputs": false,
+    "hide-empty": true,
+    "workspace-taskbar": {
+      "enable": true,
+      "icon-size": 16
+    }
   },
   "niri/window": {
     "format": "{title}"
