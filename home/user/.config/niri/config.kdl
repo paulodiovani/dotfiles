@@ -144,6 +144,10 @@ spawn-sh-at-startup "swayidle -w timeout 300 'swaylock -f' timeout 600 'niri msg
 // Window rules
 //
 window-rule {
+    draw-border-with-background false
+}
+
+window-rule {
     match app-id="^dropdown-terminal$"
     open-floating true
     default-floating-position x=0 y=0 relative-to="top"
