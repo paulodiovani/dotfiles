@@ -2619,6 +2619,27 @@
                         ]
                     },
                     {
+                        "description": "Control+Command+Shift+Left/Right moves OmniWM column, or to monitor at edge",
+                        "manipulators": [
+                            {
+                                "from": {
+                                    "key_code": "left_arrow",
+                                    "modifiers": { "mandatory": ["control", "command", "shift"] }
+                                },
+                                "to": [{ "shell_command": "$HOME/.config/omniwm/scripts/move-column left" }],
+                                "type": "basic"
+                            },
+                            {
+                                "from": {
+                                    "key_code": "right_arrow",
+                                    "modifiers": { "mandatory": ["control", "command", "shift"] }
+                                },
+                                "to": [{ "shell_command": "$HOME/.config/omniwm/scripts/move-column right" }],
+                                "type": "basic"
+                            }
+                        ]
+                    },
+                    {
                         "description": "Control+Esc Opens Launchpad",
                         "enabled": false,
                         "manipulators": [
