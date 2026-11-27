@@ -10,7 +10,9 @@
     "custom/poweroff",
     "sway/workspaces",
     "sway/mode",
-    "sway/window"
+    "sway/window",
+    "niri/workspaces",
+    "niri/window"
   ],
   "modules-center": [
     "clock#calendar",
@@ -45,6 +47,12 @@
       "(.*) (xwayland)": "$1 [$2]",
       "(.*)": "$1"
     }
+  },
+  "niri/workspaces": {
+    "all-outputs": false
+  },
+  "niri/window": {
+    "format": "{title}"
   },
 
   // Center modules
@@ -153,7 +161,7 @@
         ""
       ]
     },
-    "on-click": "swaymsg [app_id=pavucontrol] kill || pavucontrol --tab 5"
+    "on-click": "pkill -x pavucontrol || pavucontrol --tab 5"
   },
   "network": {
     // "interface": "wlp2*", // (Optional) To force the use of this interface
@@ -172,7 +180,7 @@
     "tooltip-format": "{controller_alias}\t{controller_address}",
     "tooltip-format-connected": "{controller_alias}\t{controller_address}\n\n{device_enumerate}",
     "tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
-    "on-click": "swaymsg [app_id=blueberry.py] kill || blueberry"
+    "on-click": "pkill -x blueberry || blueberry"
   },
   "battery": {
     "states": {

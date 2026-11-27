@@ -56,25 +56,6 @@ output "HDMI-A-1" {
 }
 
 //
-// Workspaces
-// 0 on the laptop, 1-9 on the external display.
-// Note: in binds a string is a workspace name, an integer is an index.
-//
-workspace "0" { open-on-output "eDP-1"; }
-workspace "1" { open-on-output "HDMI-A-1"; }
-workspace "2" { open-on-output "HDMI-A-1"; }
-workspace "3" { open-on-output "HDMI-A-1"; }
-workspace "4" { open-on-output "HDMI-A-1"; }
-workspace "5" { open-on-output "HDMI-A-1"; }
-workspace "6" { open-on-output "HDMI-A-1"; }
-workspace "7" { open-on-output "HDMI-A-1"; }
-workspace "8" { open-on-output "HDMI-A-1"; }
-workspace "9" { open-on-output "HDMI-A-1"; }
-
-// Hidden home for the dropdown terminal (see scripts/dropdown-terminal)
-workspace "scratchpad"
-
-//
 // Layout
 //
 layout {
@@ -176,7 +157,7 @@ window-rule {
 }
 
 window-rule {
-    match app-id="^pavucontrol$"
+    match app-id=r#"^(org\.pulseaudio\.)?pavucontrol$"#
     match app-id=r#"^blueberry\.py$"#
     open-floating true
     default-floating-position x=0 y=0 relative-to="top-right"
@@ -248,6 +229,7 @@ binds {
     Mod+N hotkey-overlay-title="Notification Center" { spawn "swaync-client" "-t" "-sw"; }
 
     Mod+Shift+L allow-inhibiting=false hotkey-overlay-title="Lock the Screen" { spawn "swaylock"; }
+    Mod+Shift+C hotkey-overlay-title="Reload Config and Waybar" { spawn-sh "niri msg action load-config-file; pkill -SIGUSR2 waybar"; }
     Mod+Shift+E hotkey-overlay-title="Logout Menu" { spawn "wlogout" "-p" "layer-shell"; }
     Ctrl+Alt+Delete { quit; }
     Mod+Shift+P { power-off-monitors; }
@@ -300,6 +282,7 @@ binds {
     Mod+Shift+7 { move-column-to-index 7; }
     Mod+Shift+8 { move-column-to-index 8; }
     Mod+Shift+9 { move-column-to-index 9; }
+    Mod+Shift+0 { move-column-to-index 10; }
 
     //
     // Monitors
@@ -310,29 +293,29 @@ binds {
     Mod+Ctrl+Right       { focus-monitor-right; }
 
     //
-    // Workspaces
+    // Workspaces (by position on the focused monitor)
     //
-    Alt+0 { focus-workspace "0"; }
-    Alt+1 { focus-workspace "1"; }
-    Alt+2 { focus-workspace "2"; }
-    Alt+3 { focus-workspace "3"; }
-    Alt+4 { focus-workspace "4"; }
-    Alt+5 { focus-workspace "5"; }
-    Alt+6 { focus-workspace "6"; }
-    Alt+7 { focus-workspace "7"; }
-    Alt+8 { focus-workspace "8"; }
-    Alt+9 { focus-workspace "9"; }
+    Alt+0 { focus-workspace 10; }
+    Alt+1 { focus-workspace 1; }
+    Alt+2 { focus-workspace 2; }
+    Alt+3 { focus-workspace 3; }
+    Alt+4 { focus-workspace 4; }
+    Alt+5 { focus-workspace 5; }
+    Alt+6 { focus-workspace 6; }
+    Alt+7 { focus-workspace 7; }
+    Alt+8 { focus-workspace 8; }
+    Alt+9 { focus-workspace 9; }
 
-    Alt+Shift+0 { move-window-to-workspace "0"; }
-    Alt+Shift+1 { move-window-to-workspace "1"; }
-    Alt+Shift+2 { move-window-to-workspace "2"; }
-    Alt+Shift+3 { move-window-to-workspace "3"; }
-    Alt+Shift+4 { move-window-to-workspace "4"; }
-    Alt+Shift+5 { move-window-to-workspace "5"; }
-    Alt+Shift+6 { move-window-to-workspace "6"; }
-    Alt+Shift+7 { move-window-to-workspace "7"; }
-    Alt+Shift+8 { move-window-to-workspace "8"; }
-    Alt+Shift+9 { move-window-to-workspace "9"; }
+    Alt+Shift+0 { move-window-to-workspace 10; }
+    Alt+Shift+1 { move-window-to-workspace 1; }
+    Alt+Shift+2 { move-window-to-workspace 2; }
+    Alt+Shift+3 { move-window-to-workspace 3; }
+    Alt+Shift+4 { move-window-to-workspace 4; }
+    Alt+Shift+5 { move-window-to-workspace 5; }
+    Alt+Shift+6 { move-window-to-workspace 6; }
+    Alt+Shift+7 { move-window-to-workspace 7; }
+    Alt+Shift+8 { move-window-to-workspace 8; }
+    Alt+Shift+9 { move-window-to-workspace 9; }
 
     // Workspaces are vertical
     Ctrl+Alt+Up            { focus-workspace-up; }

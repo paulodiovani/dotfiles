@@ -1,10 +1,9 @@
 #!/bin/sh
 #
 # Toggle a dropdown terminal on niri, mimicking the sway scratchpad dropdown.
-# Hidden terminals live on the "scratchpad" named workspace.
+# Hidden terminals live on the empty workspace at the bottom of their monitor.
 
 APP_ID="dropdown-terminal"
-HIDDEN_WORKSPACE="scratchpad"
 
 window=$(niri msg -j windows | jq -c --arg app "$APP_ID" 'map(select(.app_id == $app)) | first // empty')
 
@@ -13,13 +12,20 @@ if [ -z "$window" ]; then
 fi
 
 id=$(printf '%s' "$window" | jq -r '.id')
+workspaces=$(niri msg -j workspaces)
 
 if [ "$(printf '%s' "$window" | jq -r '.is_focused')" = "true" ]; then
-  niri msg action move-window-to-workspace --window-id "$id" --focus false "$HIDDEN_WORKSPACE"
+  last=$(printf '%s' "$workspaces" | jq -r --argjson ws "$(printf '%s' "$window" | jq '.workspace_id')" '
+    (map(select(.id == $ws)) | first | .output) as $output
+    | map(select(.output == $output)) | max_by(.idx) | .idx')
+  niri msg action move-window-to-workspace --window-id "$id" --focus false "$last"
   exit 0
 fi
 
-output=$(niri msg -j focused-output | jq -r '.name')
+focused=$(printf '%s' "$workspaces" | jq -c 'map(select(.is_focused)) | first')
+output=$(printf '%s' "$focused" | jq -r '.output')
+index=$(printf '%s' "$focused" | jq -r '.idx')
 
 niri msg action move-window-to-monitor --id "$id" "$output"
+niri msg action move-window-to-workspace --window-id "$id" --focus false "$index"
 niri msg action focus-window --id "$id"
