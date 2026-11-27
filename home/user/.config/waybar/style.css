@@ -7,7 +7,7 @@
 }
 
 window#waybar {
-  background: transparent;
+  background: rgba(34, 39, 59, 0.6);
   color: white;
 }
 
