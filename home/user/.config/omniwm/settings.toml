@@ -36,7 +36,7 @@ followsMouse = true
 followsMouseOnlyFullyVisible = true
 followsWindowToMonitor = true
 lockModifier = "off"
-moveCrossesMonitorAtEdge = true
+moveCrossesMonitorAtEdge = false
 moveMouseToFocusedWindow = true
 raiseOnMouseFocus = false
 
@@ -716,11 +716,11 @@ binding = "Unassigned"
 id = "toggleNativeFullscreen"
 
 [[hotkeys]]
-binding = "Control+Option+Shift+Left Arrow"
+binding = "Control+Command+Shift+Left Arrow"
 id = "moveColumn.left"
 
 [[hotkeys]]
-binding = "Control+Option+Shift+Right Arrow"
+binding = "Control+Command+Shift+Right Arrow"
 id = "moveColumn.right"
 
 [[hotkeys]]
@@ -744,11 +744,11 @@ binding = "Option+Shift+T"
 id = "toggleColumnTabbed"
 
 [[hotkeys]]
-binding = "Option+Home"
+binding = "Command+Home"
 id = "focusColumnFirst"
 
 [[hotkeys]]
-binding = "Command+0"
+binding = "Command+End"
 id = "focusColumnLast"
 
 [[hotkeys]]
@@ -860,11 +860,11 @@ binding = "Command+Shift+9"
 id = "moveColumnToIndex.9"
 
 [[hotkeys]]
-binding = "Command+Shift+E"
+binding = "Command+Period"
 id = "cycleSizeForward"
 
 [[hotkeys]]
-binding = "Option+Comma"
+binding = "Command+Comma"
 id = "cycleSizeBackward"
 
 [[hotkeys]]
@@ -892,7 +892,7 @@ binding = "Control+Option+F"
 id = "expandContainerToAvailablePrimarySpan"
 
 [[hotkeys]]
-binding = "Control+Option+R"
+binding = "Control+Command+R"
 id = "resetWindowSecondarySpan"
 
 [[hotkeys]]
@@ -1104,7 +1104,7 @@ binding = "Option+Shift+L"
 id = "toggleWorkspaceLayout"
 
 [[hotkeys]]
-binding = "Option+Shift+O"
+binding = "Command+Shift+O"
 id = "toggleOverview"
 
 [[hotkeys]]

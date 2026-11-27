@@ -1,0 +1,25 @@
+#!/bin/sh
+#
+# Toggle a dropdown terminal on niri, mimicking the sway scratchpad dropdown.
+# Hidden terminals live on the "scratchpad" named workspace.
+
+APP_ID="dropdown-terminal"
+HIDDEN_WORKSPACE="scratchpad"
+
+window=$(niri msg -j windows | jq -c --arg app "$APP_ID" 'map(select(.app_id == $app)) | first // empty')
+
+if [ -z "$window" ]; then
+  exec alacritty --class "$APP_ID"
+fi
+
+id=$(printf '%s' "$window" | jq -r '.id')
+
+if [ "$(printf '%s' "$window" | jq -r '.is_focused')" = "true" ]; then
+  niri msg action move-window-to-workspace --window-id "$id" --focus false "$HIDDEN_WORKSPACE"
+  exit 0
+fi
+
+output=$(niri msg -j focused-output | jq -r '.name')
+
+niri msg action move-window-to-monitor --id "$id" "$output"
+niri msg action focus-window --id "$id"

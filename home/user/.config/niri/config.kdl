@@ -1,0 +1,406 @@
+// vi: ft=kdl
+// Config for niri
+//
+// Docs: https://niri-wm.github.io/niri/
+// Validate with: niri validate
+// List all actions with: niri msg action --help
+
+//
+// Base16 Nebula
+//
+// base00 #22273b  base01 #414f60  base02 #5a8380  base03 #6e6f72
+// base04 #87888b  base05 #a4a6a9  base06 #c7c9cd  base07 #8dbdaa
+// base08 #777abc  base09 #94929e  base0A #4f9062  base0B #6562a8
+// base0C #226f68  base0D #4d6bb6  base0E #716cae  base0F #8c70a7
+
+//
+// Input
+//
+input {
+    keyboard {
+        xkb {
+            layout "us"
+            variant "intl"
+        }
+    }
+
+    touchpad {
+        tap
+        middle-emulation
+    }
+
+    mouse {
+        accel-profile "adaptive"
+        accel-speed -0.5
+    }
+
+    focus-follows-mouse max-scroll-amount="0%"
+    warp-mouse-to-focus
+}
+
+//
+// Outputs
+// Built-in display on the left of the external one.
+//
+output "eDP-1" {
+    mode "1920x1080"
+    scale 1.25
+    position x=0 y=578
+}
+
+output "HDMI-A-1" {
+    mode "1920x1080"
+    scale 1.0
+    position x=1536 y=0
+    focus-at-startup
+}
+
+//
+// Workspaces
+// 0 on the laptop, 1-9 on the external display.
+// Note: in binds a string is a workspace name, an integer is an index.
+//
+workspace "0" { open-on-output "eDP-1"; }
+workspace "1" { open-on-output "HDMI-A-1"; }
+workspace "2" { open-on-output "HDMI-A-1"; }
+workspace "3" { open-on-output "HDMI-A-1"; }
+workspace "4" { open-on-output "HDMI-A-1"; }
+workspace "5" { open-on-output "HDMI-A-1"; }
+workspace "6" { open-on-output "HDMI-A-1"; }
+workspace "7" { open-on-output "HDMI-A-1"; }
+workspace "8" { open-on-output "HDMI-A-1"; }
+workspace "9" { open-on-output "HDMI-A-1"; }
+
+// Hidden home for the dropdown terminal (see scripts/dropdown-terminal)
+workspace "scratchpad"
+
+//
+// Layout
+//
+layout {
+    gaps 0
+    center-focused-column "never"
+
+    preset-column-widths {
+        proportion 0.33333
+        proportion 0.5
+        proportion 0.66667
+        proportion 1.0
+    }
+    default-column-width { proportion 1.0; }
+
+    preset-window-heights {
+        proportion 0.33333
+        proportion 0.5
+        proportion 0.66667
+        proportion 1.0
+    }
+
+    focus-ring {
+        off
+    }
+
+    border {
+        on
+        width 1
+        active-color "#58595c"
+        inactive-color "#343f4d"
+        urgent-color "#777abc"
+    }
+
+    tab-indicator {
+        hide-when-single-tab
+        place-within-column
+        active-color "#4d6bb6"
+        inactive-color "#343f4d"
+        urgent-color "#777abc"
+    }
+
+    insert-hint {
+        color "#4d6bb680"
+    }
+
+    background-color "#8dbdaa"
+}
+
+animations {
+    off
+}
+
+overview {
+    zoom 0.5
+}
+
+//
+// Misc
+//
+prefer-no-csd
+
+screenshot-path "~/Pictures/Screenshots/%Y-%m-%d_%H-%M-%S.png"
+
+hotkey-overlay {
+    skip-at-startup
+}
+
+environment {
+    MOZ_ENABLE_WAYLAND "1"
+    QT_AUTO_SCREEN_SCALE_FACTOR "1"
+    QT_QPA_PLATFORMTHEME "qt5ct"
+}
+
+//
+// Startup
+//
+spawn-at-startup "waybar"
+spawn-at-startup "~/.azotebg"
+spawn-at-startup "swaync"
+spawn-at-startup "avizo-service"
+spawn-at-startup "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1"
+spawn-sh-at-startup "wl-paste -n -t text --watch clipman store --histpath=\"$HOME/.cache/clipman.json\" >> /tmp/clipman-log.txt 2>&1"
+spawn-sh-at-startup "swayidle -w timeout 300 'swaylock -f' timeout 600 'niri msg action power-off-monitors' timeout 1800 'systemctl suspend' before-sleep 'swaylock -f'"
+
+//
+// Window rules
+//
+window-rule {
+    match app-id="^dropdown-terminal$"
+    open-floating true
+    default-floating-position x=0 y=0 relative-to="top"
+    default-column-width { proportion 1.0; }
+    default-window-height { proportion 0.4; }
+}
+
+window-rule {
+    match app-id=r#"^org\.azdrums\.qruler$"#
+    open-floating true
+}
+
+window-rule {
+    match app-id="^pavucontrol$"
+    match app-id=r#"^blueberry\.py$"#
+    open-floating true
+    default-floating-position x=0 y=0 relative-to="top-right"
+    default-column-width { proportion 0.5; }
+    default-window-height { proportion 0.5; }
+}
+
+window-rule {
+    match title="^GlobalProtect$"
+    open-floating true
+    default-floating-position x=0 y=0 relative-to="top-right"
+}
+
+window-rule {
+    match app-id="^zoom$"
+    open-floating true
+}
+
+window-rule {
+    match app-id="^zoom$" title="(Account|Chat|Meeting|Participants)"
+    open-floating false
+}
+
+window-rule {
+    match app-id="^zoom$" title="as_toolbar"
+    open-floating true
+    default-floating-position x=0 y=0 relative-to="top"
+}
+
+//
+// Alt-Tab switcher
+//
+recent-windows {
+    binds {
+        Alt+Tab         { next-window scope="all"; }
+        Alt+Shift+Tab   { previous-window scope="all"; }
+        Mod+Tab         { next-window scope="workspace"; }
+        Mod+Shift+Tab   { previous-window scope="workspace"; }
+    }
+}
+
+//
+// Key bindings
+// Mod is Super.
+//
+binds {
+    Mod+Shift+Slash { show-hotkey-overlay; }
+
+    //
+    // Basics
+    //
+    Mod+Return hotkey-overlay-title="Open a Terminal" { spawn "alacritty"; }
+    Mod+Insert hotkey-overlay-title=null { spawn "alacritty"; }
+    Mod+D hotkey-overlay-title="Run an Application" { spawn "rofi" "-show" "combi"; }
+    XF86Search hotkey-overlay-title=null { spawn "rofi" "-show" "combi"; }
+    Ctrl+Escape hotkey-overlay-title="Toggle Dropdown Terminal" { spawn "~/.config/niri/scripts/dropdown-terminal"; }
+
+    Mod+Shift+Q repeat=false { close-window; }
+
+    Mod+F1  hotkey-overlay-title="Clipboard History" { spawn-sh "clipman pick -t rofi --histpath=\"$HOME/.cache/clipman.json\""; }
+    Ctrl+F1 hotkey-overlay-title=null { spawn-sh "clipman pick -t rofi --histpath=\"$HOME/.cache/clipman.json\""; }
+    Mod+F2  hotkey-overlay-title="Emoji Picker" { spawn-sh "rofi -modi emoji -show emoji -emoji-format '{emoji} <span weight=\"bold\">{name}</span>[ <span size=\"small\">({keywords})</span>]'"; }
+    Ctrl+F2 hotkey-overlay-title=null { spawn-sh "rofi -modi emoji -show emoji -emoji-format '{emoji} <span weight=\"bold\">{name}</span>[ <span size=\"small\">({keywords})</span>]'"; }
+    Mod+F3  hotkey-overlay-title="Calculator" { spawn-sh "rofi -show calc -no-show-match -no-sort | tr -d '\\n' | wl-copy"; }
+    Ctrl+F3 hotkey-overlay-title=null { spawn-sh "rofi -show calc -no-show-match -no-sort | tr -d '\\n' | wl-copy"; }
+    Mod+F4  hotkey-overlay-title="Calendar" { spawn "rofi" "-show" "cal" "-modes" "cal:rofi-calendar"; }
+    Ctrl+F4 hotkey-overlay-title=null { spawn "rofi" "-show" "cal" "-modes" "cal:rofi-calendar"; }
+
+    Mod+N hotkey-overlay-title="Notification Center" { spawn "swaync-client" "-t" "-sw"; }
+
+    Mod+Shift+L allow-inhibiting=false hotkey-overlay-title="Lock the Screen" { spawn "swaylock"; }
+    Mod+Shift+E hotkey-overlay-title="Logout Menu" { spawn "wlogout" "-p" "layer-shell"; }
+    Ctrl+Alt+Delete { quit; }
+    Mod+Shift+P { power-off-monitors; }
+    Mod+Escape allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
+
+    //
+    // Focus
+    //
+    Mod+Left  { focus-column-or-monitor-left; }
+    Mod+Right { focus-column-or-monitor-right; }
+    Mod+Up    { focus-window-or-monitor-up; }
+    Mod+Down  { focus-window-or-monitor-down; }
+    Mod+Home  { focus-column-first; }
+    Mod+End   { focus-column-last; }
+
+    // Columns by index
+    Mod+1 { focus-column 1; }
+    Mod+2 { focus-column 2; }
+    Mod+3 { focus-column 3; }
+    Mod+4 { focus-column 4; }
+    Mod+5 { focus-column 5; }
+    Mod+6 { focus-column 6; }
+    Mod+7 { focus-column 7; }
+    Mod+8 { focus-column 8; }
+    Mod+9 { focus-column 9; }
+    Mod+0 { focus-column 10; }
+
+    //
+    // Move
+    //
+    Mod+Shift+Left  { consume-or-expel-window-left; }
+    Mod+Shift+Right { consume-or-expel-window-right; }
+    Mod+Ctrl+Shift+Left  { move-column-left-or-to-monitor-left; }
+    Mod+Ctrl+Shift+Right { move-column-right-or-to-monitor-right; }
+    Mod+Shift+Up    { move-window-up; }
+    Mod+Shift+Down  { move-window-down; }
+    Ctrl+Alt+Home   { move-column-to-first; }
+    Ctrl+Alt+End    { move-column-to-last; }
+
+    Mod+BracketLeft  { consume-or-expel-window-left; }
+    Mod+BracketRight { consume-or-expel-window-right; }
+
+    // Move column to index
+    Mod+Shift+1 { move-column-to-index 1; }
+    Mod+Shift+2 { move-column-to-index 2; }
+    Mod+Shift+3 { move-column-to-index 3; }
+    Mod+Shift+4 { move-column-to-index 4; }
+    Mod+Shift+5 { move-column-to-index 5; }
+    Mod+Shift+6 { move-column-to-index 6; }
+    Mod+Shift+7 { move-column-to-index 7; }
+    Mod+Shift+8 { move-column-to-index 8; }
+    Mod+Shift+9 { move-column-to-index 9; }
+
+    //
+    // Monitors
+    //
+    Mod+dead_grave      { focus-monitor-next; }
+    Mod+Ctrl+dead_grave { focus-monitor-previous; }
+    Mod+Ctrl+Left        { focus-monitor-left; }
+    Mod+Ctrl+Right       { focus-monitor-right; }
+
+    //
+    // Workspaces
+    //
+    Alt+0 { focus-workspace "0"; }
+    Alt+1 { focus-workspace "1"; }
+    Alt+2 { focus-workspace "2"; }
+    Alt+3 { focus-workspace "3"; }
+    Alt+4 { focus-workspace "4"; }
+    Alt+5 { focus-workspace "5"; }
+    Alt+6 { focus-workspace "6"; }
+    Alt+7 { focus-workspace "7"; }
+    Alt+8 { focus-workspace "8"; }
+    Alt+9 { focus-workspace "9"; }
+
+    Alt+Shift+0 { move-window-to-workspace "0"; }
+    Alt+Shift+1 { move-window-to-workspace "1"; }
+    Alt+Shift+2 { move-window-to-workspace "2"; }
+    Alt+Shift+3 { move-window-to-workspace "3"; }
+    Alt+Shift+4 { move-window-to-workspace "4"; }
+    Alt+Shift+5 { move-window-to-workspace "5"; }
+    Alt+Shift+6 { move-window-to-workspace "6"; }
+    Alt+Shift+7 { move-window-to-workspace "7"; }
+    Alt+Shift+8 { move-window-to-workspace "8"; }
+    Alt+Shift+9 { move-window-to-workspace "9"; }
+
+    // Workspaces are vertical
+    Ctrl+Alt+Up            { focus-workspace-up; }
+    Ctrl+Alt+Down          { focus-workspace-down; }
+    Ctrl+Alt+Tab           { focus-workspace-previous; }
+    Ctrl+Alt+Shift+Up      { move-window-to-workspace-up; }
+    Ctrl+Alt+Shift+Down    { move-window-to-workspace-down; }
+    Ctrl+Alt+Shift+Page_Up   { move-column-to-workspace-up; }
+    Ctrl+Alt+Shift+Page_Down { move-column-to-workspace-down; }
+
+    Mod+WheelScrollDown cooldown-ms=150 { focus-workspace-down; }
+    Mod+WheelScrollUp   cooldown-ms=150 { focus-workspace-up; }
+    Mod+WheelScrollRight       { focus-column-right; }
+    Mod+WheelScrollLeft        { focus-column-left; }
+    Mod+Shift+WheelScrollDown  { focus-column-right; }
+    Mod+Shift+WheelScrollUp    { focus-column-left; }
+
+    //
+    // Sizing
+    //
+    Mod+Period  { switch-preset-column-width; }
+    Mod+Comma   { switch-preset-column-width-back; }
+    Mod+C       { center-column; }
+
+    Mod+Shift+F { maximize-column; }
+    Alt+Shift+F { fullscreen-window; }
+    Ctrl+Alt+F  { expand-column-to-available-width; }
+    Mod+Ctrl+R  { reset-window-height; }
+
+    Mod+Shift+Minus { set-column-width "-5%"; }
+    Mod+Shift+Equal { set-column-width "+5%"; }
+    Mod+Ctrl+Minus  { set-window-height "-5%"; }
+    Mod+Ctrl+Equal  { set-window-height "+5%"; }
+
+    //
+    // Layout
+    //
+    Mod+W       { toggle-column-tabbed-display; }
+    Alt+Shift+T { toggle-column-tabbed-display; }
+    Mod+Shift+Space { toggle-window-floating; }
+    Mod+Space       { switch-focus-between-floating-and-tiling; }
+    Mod+Shift+O repeat=false { toggle-overview; }
+
+    //
+    // Screenshots (saved to screenshot-path and clipboard)
+    //
+    Print       { screenshot-screen; }
+    Mod+Print   { screenshot-window; }
+    Ctrl+Print  { screenshot-window; }
+    Shift+Print { screenshot; }
+    Alt+Print hotkey-overlay-title="Pick a Color" { spawn-sh "grim -g \"$(slurp -p)\" -t ppm - | convert - -format '%[pixel:p{0,0}]' txt:- | awk -F ' ' 'NR==2 {print $3}' | tr -d '\\n' | wl-copy"; }
+
+    //
+    // Screen recorder
+    //
+    Ctrl+Alt+R hotkey-overlay-title="Record Focused Output" { spawn-sh "killall -s INT wf-recorder || wf-recorder -o \"$(niri msg -j focused-output | jq -r .name)\" -f \"$HOME/Videos/Recordings/$(date +%Y-%m-%d_%H-%M-%S).mp4\""; }
+    Ctrl+Alt+Shift+R hotkey-overlay-title="Record Area" { spawn-sh "killall -s INT wf-recorder || wf-recorder -g \"$(slurp)\" -f \"$HOME/Videos/Recordings/$(date +%Y-%m-%d_%H-%M-%S).mp4\""; }
+
+    //
+    // Special keys
+    //
+    XF86AudioRaiseVolume  allow-when-locked=true { spawn "volumectl" "-u" "up" "5%"; }
+    XF86AudioLowerVolume  allow-when-locked=true { spawn "volumectl" "-u" "down" "5%"; }
+    XF86AudioMute         allow-when-locked=true { spawn "volumectl" "toggle-mute"; }
+    XF86AudioMicMute      allow-when-locked=true { spawn "volumectl" "-m" "toggle-mute"; }
+    XF86MonBrightnessUp   allow-when-locked=true { spawn "lightctl" "up" "5%"; }
+    XF86MonBrightnessDown allow-when-locked=true { spawn "lightctl" "down" "5%"; }
+    XF86AudioPlay         allow-when-locked=true { spawn "playerctl" "play-pause"; }
+    XF86AudioNext         allow-when-locked=true { spawn "playerctl" "next"; }
+    XF86AudioPrev         allow-when-locked=true { spawn "playerctl" "previous"; }
+}
