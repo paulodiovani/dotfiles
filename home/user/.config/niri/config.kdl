@@ -104,10 +104,6 @@ layout {
     background-color "#8dbdaa"
 }
 
-animations {
-    off
-}
-
 overview {
     zoom 0.5
 }

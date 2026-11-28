@@ -52,7 +52,7 @@ top = 0.0
 
 [general]
 animationSpeed = 1.0
-animationsEnabled = false
+animationsEnabled = true
 defaultLayoutType = "niri"
 hotkeysEnabled = true
 hyperKeyModifiers = "Control+Option+Shift+Command"
