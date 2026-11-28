@@ -29,7 +29,8 @@ Mostly for `$HOME`
 
 #### WM, UI tools, and launcher
 
-- sway (check [docs/SWAYWM.md](docs/SWAYWM.md)
+- niri (check [docs/NIRI.md](docs/NIRI.md))
+- sway (alternative WM, check [docs/SWAYWM.md](docs/SWAYWM.md))
 
 #### Password Manager
 
