@@ -20,6 +20,7 @@
     "clock#world"
   ],
   "modules-right": [
+    "idle_inhibitor",
     "tray",
     "cpu",
     "memory",
@@ -207,6 +208,15 @@
       "",
       ""
     ]
+  },
+  "idle_inhibitor": {
+    "format": "{icon}",
+    "format-icons": {
+      "activated": "󰅶  Caffeinated",
+      "deactivated": "󰾫"
+    },
+    "tooltip-format-activated": "Auto lock and suspend disabled",
+    "tooltip-format-deactivated": "Auto lock and suspend enabled"
   },
   "custom/poweroff": {
     "format": "",

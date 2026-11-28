@@ -51,7 +51,7 @@ window#waybar {
   border-bottom: 3px solid #7F29A5;
 }
 
-#clock, #battery, #cpu, #memory, #network, #pulseaudio, #custom-spotify, #tray, #mode {
+#clock, #battery, #cpu, #memory, #network, #pulseaudio, #custom-spotify, #tray, #mode, #idle_inhibitor {
   padding: 0 3px;
   margin: 0 2px;
 }
@@ -87,4 +87,12 @@ window#waybar {
 }
 
 #tray {
+}
+
+#idle_inhibitor.deactivated {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+#idle_inhibitor.activated {
+  color: #bc7cd8;
 }
