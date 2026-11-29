@@ -321,8 +321,14 @@ binds {
     Ctrl+Alt+Up            { focus-workspace-up; }
     Ctrl+Alt+Down          { focus-workspace-down; }
     Ctrl+Alt+Tab           { focus-workspace-previous; }
-    Ctrl+Alt+Shift+Up      { move-window-to-workspace-up; }
-    Ctrl+Alt+Shift+Down    { move-window-to-workspace-down; }
+    Ctrl+Alt+Left          { focus-monitor-previous; }
+    Ctrl+Alt+Right         { focus-monitor-next; }
+    Mod+Ctrl+Shift+Up      { move-window-to-workspace-up; }
+    Mod+Ctrl+Shift+Down    { move-window-to-workspace-down; }
+    Ctrl+Alt+Shift+Up      { move-workspace-up; }
+    Ctrl+Alt+Shift+Down    { move-workspace-down; }
+    Ctrl+Alt+Shift+Left    { move-workspace-to-monitor-previous; }
+    Ctrl+Alt+Shift+Right   { move-workspace-to-monitor-next; }
     Ctrl+Alt+Shift+Page_Up   { move-column-to-workspace-up; }
     Ctrl+Alt+Shift+Page_Down { move-column-to-workspace-down; }
 
