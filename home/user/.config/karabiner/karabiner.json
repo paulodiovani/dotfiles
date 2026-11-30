@@ -2640,6 +2640,24 @@
                         ]
                     },
                     {
+                        "description": "Control+Option+Right focuses next OmniWM monitor (Command+Grave)",
+                        "manipulators": [
+                            {
+                                "from": {
+                                    "key_code": "right_arrow",
+                                    "modifiers": { "mandatory": ["control", "option"] }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "grave_accent_and_tilde",
+                                        "modifiers": ["left_command"]
+                                    }
+                                ],
+                                "type": "basic"
+                            }
+                        ]
+                    },
+                    {
                         "description": "Control+Esc Opens Launchpad",
                         "enabled": false,
                         "manipulators": [
