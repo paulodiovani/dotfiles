@@ -10,3 +10,4 @@ trailing = []
 height = 30
 fullWidth = false
 showAccentHighlights = false
+showLabels = false
