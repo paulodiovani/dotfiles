@@ -1230,3 +1230,10 @@ bundleId = "com.apple.systempreferences"
 id = "FA641DC8-2637-4AB2-8C2E-DAB480B0F688"
 initialContainerPrimarySpan = 0.3333333333333333
 layout = "tile"
+
+# Tile the Slack huddle window, whose AX title is "- <workspace> - Slack"
+[[appRules]]
+bundleId = "com.tinyspeck.slackmacgap"
+id = "C6604EE5-0890-42D5-810C-31020922FABA"
+layout = "tile"
+titleRegex = "^- "
