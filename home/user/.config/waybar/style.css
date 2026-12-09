@@ -7,12 +7,16 @@
 }
 
 window#waybar {
-  background: transparent;
+  background: rgba(34, 39, 59, 0.6);
   color: white;
 }
 
 #window {
   padding-left: 10px;
+}
+
+#custom-poweroff {
+  margin-right: 6px;
 }
 
 #workspaces {
@@ -30,12 +34,24 @@ window#waybar {
   border-top: 2px solid #7F29A5;
 }
 
+#workspaces button .niri-taskbar-btn {
+  padding: 0 2px;
+}
+
+#workspaces button .niri-taskbar-btn image {
+  opacity: 0.6;
+}
+
+#workspaces button .niri-taskbar-btn.focused {
+  background: rgba(255, 255, 255, 0.15);
+}
+
 #mode {
   background: #64727D;
   border-bottom: 3px solid #7F29A5;
 }
 
-#clock, #battery, #cpu, #memory, #network, #pulseaudio, #custom-spotify, #tray, #mode {
+#clock, #battery, #cpu, #memory, #network, #pulseaudio, #custom-spotify, #tray, #mode, #idle_inhibitor {
   padding: 0 3px;
   margin: 0 2px;
 }
@@ -71,4 +87,12 @@ window#waybar {
 }
 
 #tray {
+}
+
+#idle_inhibitor.deactivated {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+#idle_inhibitor.activated {
+  color: #bc7cd8;
 }

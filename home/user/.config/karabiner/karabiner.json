@@ -702,6 +702,7 @@
                     },
                     {
                         "description": "Option(Alt)+Tab as Switch Application (Command+Tab)",
+                        "enabled": false,
                         "manipulators": [
                             {
                                 "from": {
@@ -2600,6 +2601,58 @@
                                     "modifiers": { "mandatory": ["command"] }
                                 },
                                 "to": [{ "shell_command": "open -a 'Finder.app'" }],
+                                "type": "basic"
+                            }
+                        ]
+                    },
+                    {
+                        "description": "Command+Enter Opens a new Ghostty window",
+                        "manipulators": [
+                            {
+                                "from": {
+                                    "key_code": "return_or_enter",
+                                    "modifiers": { "mandatory": ["command"] }
+                                },
+                                "to": [{ "shell_command": "osascript -e 'tell application \"Ghostty\" to new window'" }],
+                                "type": "basic"
+                            }
+                        ]
+                    },
+                    {
+                        "description": "Control+Command+Shift+Left/Right moves OmniWM column, or to monitor at edge",
+                        "manipulators": [
+                            {
+                                "from": {
+                                    "key_code": "left_arrow",
+                                    "modifiers": { "mandatory": ["control", "command", "shift"] }
+                                },
+                                "to": [{ "shell_command": "$HOME/.config/omniwm/scripts/move-column left" }],
+                                "type": "basic"
+                            },
+                            {
+                                "from": {
+                                    "key_code": "right_arrow",
+                                    "modifiers": { "mandatory": ["control", "command", "shift"] }
+                                },
+                                "to": [{ "shell_command": "$HOME/.config/omniwm/scripts/move-column right" }],
+                                "type": "basic"
+                            }
+                        ]
+                    },
+                    {
+                        "description": "Control+Option+Right focuses next OmniWM monitor (Command+Grave)",
+                        "manipulators": [
+                            {
+                                "from": {
+                                    "key_code": "right_arrow",
+                                    "modifiers": { "mandatory": ["control", "option"] }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "grave_accent_and_tilde",
+                                        "modifiers": ["left_command"]
+                                    }
+                                ],
                                 "type": "basic"
                             }
                         ]

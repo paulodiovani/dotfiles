@@ -10,7 +10,9 @@
     "custom/poweroff",
     "sway/workspaces",
     "sway/mode",
-    "sway/window"
+    "sway/window",
+    "niri/workspaces",
+    "niri/window"
   ],
   "modules-center": [
     "clock#calendar",
@@ -18,6 +20,7 @@
     "clock#world"
   ],
   "modules-right": [
+    "idle_inhibitor",
     "tray",
     "cpu",
     "memory",
@@ -45,6 +48,17 @@
       "(.*) (xwayland)": "$1 [$2]",
       "(.*)": "$1"
     }
+  },
+  "niri/workspaces": {
+    "all-outputs": false,
+    "hide-empty": true,
+    "workspace-taskbar": {
+      "enable": true,
+      "icon-size": 16
+    }
+  },
+  "niri/window": {
+    "format": "{title}"
   },
 
   // Center modules
@@ -153,7 +167,7 @@
         ""
       ]
     },
-    "on-click": "swaymsg [app_id=pavucontrol] kill || pavucontrol --tab 5"
+    "on-click": "pkill -x pavucontrol || pavucontrol --tab 5"
   },
   "network": {
     // "interface": "wlp2*", // (Optional) To force the use of this interface
@@ -172,7 +186,7 @@
     "tooltip-format": "{controller_alias}\t{controller_address}",
     "tooltip-format-connected": "{controller_alias}\t{controller_address}\n\n{device_enumerate}",
     "tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
-    "on-click": "swaymsg [app_id=blueberry.py] kill || blueberry"
+    "on-click": "pkill -x blueberry || blueberry"
   },
   "battery": {
     "states": {
@@ -194,6 +208,15 @@
       "",
       ""
     ]
+  },
+  "idle_inhibitor": {
+    "format": "{icon}",
+    "format-icons": {
+      "activated": "󰅶  Caffeinated",
+      "deactivated": "󰾫"
+    },
+    "tooltip-format-activated": "Auto lock and suspend disabled",
+    "tooltip-format-deactivated": "Auto lock and suspend enabled"
   },
   "custom/poweroff": {
     "format": "",

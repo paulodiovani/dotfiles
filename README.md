@@ -29,7 +29,8 @@ Mostly for `$HOME`
 
 #### WM, UI tools, and launcher
 
-- sway (check [docs/SWAYWM.md](docs/SWAYWM.md)
+- niri (check [docs/NIRI.md](docs/NIRI.md))
+- sway (alternative WM, check [docs/SWAYWM.md](docs/SWAYWM.md))
 
 #### Password Manager
 
@@ -69,19 +70,17 @@ tinty sync
 
 #### WM, UI tools, and launcher
 
-- aerospace
+- omniwm (WM)
+- aerospace (alternative WM, keep only one)
 - karabiner-elements
 - raycast
 - scroll-reverser
-- autoraise
 
 #### Extra settings
 
 ```bash
-# install and start autoraise with EXPERIMENTAL_FOCUS_FIRST flag
-brew tap dimentium/autoraise
-brew install autoraise --with-dexperimental_focus_first
-brew services start autoraise
+# move floating windows with Ctrl+Cmd+click and drag anywhere in the window
+defaults write -g NSWindowShouldDragOnGesture -bool true
 
 # fix browserpass use homebrew-installed gpg
 # source: https://github.com/browserpass/browserpass-legacy?tab=readme-ov-file#faq-1

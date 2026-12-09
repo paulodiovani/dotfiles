@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Dropdown Terminal
+Comment=Toggle the dropdown terminal
+Exec=sh -c "\\$HOME/.config/niri/scripts/dropdown-terminal"
+Icon=guake
+Terminal=false
+Type=Application
+NoDisplay=true
+StartupWMClass=dropdown-terminal

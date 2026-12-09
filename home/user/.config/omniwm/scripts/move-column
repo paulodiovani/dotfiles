@@ -1,0 +1,36 @@
+#!/usr/bin/python3
+# Move the focused OmniWM column left/right; at the workspace edge, move the window to the adjacent monitor.
+# Usage: move-column left|right
+
+import json
+import subprocess
+import sys
+
+OMNIWMCTL = "/opt/homebrew/bin/omniwmctl"
+
+
+def ctl(*args):
+    return subprocess.run([OMNIWMCTL, *args], capture_output=True, text=True)
+
+
+def query(*args):
+    out = ctl("query", *args, "--format", "json").stdout
+    return json.loads(out)["result"]["payload"]["windows"]
+
+
+direction = sys.argv[1]
+focused = query("windows", "--focused")
+if not focused or focused[0].get("mode") != "tiling":
+    sys.exit(0)
+
+window = focused[0]
+columns = sorted(
+    {w["columnIndex"] for w in query("windows", "--workspace", window["workspace"]["rawName"])
+     if w.get("mode") == "tiling" and w.get("columnIndex") is not None}
+)
+edge = columns[0] if direction == "left" else columns[-1]
+
+if window.get("columnIndex") == edge:
+    ctl("command", "move-to-monitor", direction)
+else:
+    ctl("command", "move-column", direction)
