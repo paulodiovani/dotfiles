@@ -49,13 +49,6 @@ git() {
     cmd=$1
     shift
     command git "${cmd}vim" $@
-  elif [[ $@ =~ ^(worktree|wt)\ add ]]; then
-    shift 2
-    git-worktree-add-ext "$@" && \
-    cd "$(source "$(command -v git-worktree-add-ext)"; get_add_path "$@")"
-  elif [[ $@ =~ ^(worktree|wt)\ remove ]]; then
-    shift 2
-    git-worktree-remove-ext "$@"
   else
     command git "$@"
   fi

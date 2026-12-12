@@ -25,6 +25,7 @@ Mostly for `$HOME`
 - rsync
 - tinty (tinted-theme cli)
 - tmux
+- worktrunk (git worktree manager)
 - zsh
 
 #### WM, UI tools, and launcher

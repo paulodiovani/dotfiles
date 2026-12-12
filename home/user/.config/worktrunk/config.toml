@@ -1,0 +1,2 @@
+# worktrees as siblings of the repo: ../<repo>--<branch>
+worktree-path = "{{ repo_path }}/../{{ repo }}--{{ branch | sanitize }}"
