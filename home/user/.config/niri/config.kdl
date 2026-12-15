@@ -133,7 +133,7 @@ spawn-at-startup "~/.azotebg"
 spawn-at-startup "swaync"
 spawn-at-startup "avizo-service"
 spawn-at-startup "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1"
-spawn-sh-at-startup "wl-paste -n -t text --watch clipman store --histpath=\"$HOME/.cache/clipman.json\" >> /tmp/clipman-log.txt 2>&1"
+spawn-sh-at-startup "wl-paste -n -t text --watch clipman store --max-items=100 --histpath=\"$HOME/.cache/clipman.json\" >> /tmp/clipman-log.txt 2>&1"
 spawn-sh-at-startup "swayidle -w timeout 300 'swaylock -f' timeout 600 'niri msg action power-off-monitors' timeout 1800 'systemctl suspend' before-sleep 'swaylock -f'"
 
 //
@@ -222,8 +222,8 @@ binds {
 
     Mod+Shift+Q repeat=false { close-window; }
 
-    Mod+F1  hotkey-overlay-title="Clipboard History" { spawn-sh "clipman pick -t rofi --histpath=\"$HOME/.cache/clipman.json\""; }
-    Ctrl+F1 hotkey-overlay-title=null { spawn-sh "clipman pick -t rofi --histpath=\"$HOME/.cache/clipman.json\""; }
+    Mod+F1  hotkey-overlay-title="Clipboard History" { spawn-sh "clipman pick -t rofi --max-items=100 --histpath=\"$HOME/.cache/clipman.json\""; }
+    Ctrl+F1 hotkey-overlay-title=null { spawn-sh "clipman pick -t rofi --max-items=100 --histpath=\"$HOME/.cache/clipman.json\""; }
     Mod+F2  hotkey-overlay-title="Emoji Picker" { spawn-sh "rofi -modi emoji -show emoji -emoji-format '{emoji} <span weight=\"bold\">{name}</span>[ <span size=\"small\">({keywords})</span>]'"; }
     Ctrl+F2 hotkey-overlay-title=null { spawn-sh "rofi -modi emoji -show emoji -emoji-format '{emoji} <span weight=\"bold\">{name}</span>[ <span size=\"small\">({keywords})</span>]'"; }
     Mod+F3  hotkey-overlay-title="Calculator" { spawn-sh "rofi -show calc -no-show-match -no-sort | tr -d '\\n' | wl-copy"; }

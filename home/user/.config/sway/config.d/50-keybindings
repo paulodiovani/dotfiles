@@ -31,7 +31,7 @@
     bindsym $mod+Shift+c reload
 
     # Show clipboard
-    set $rofi-clipboard clipman pick -t rofi --histpath="~/.cache/clipman.json"
+    set $rofi-clipboard clipman pick -t rofi --max-items=100 --histpath="~/.cache/clipman.json"
     bindsym $mod+F1 exec $rofi-clipboard
     bindsym Ctrl+F1 exec $rofi-clipboard
 

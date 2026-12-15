@@ -24,7 +24,7 @@ exec swaync
 exec avizo-service
 
 # Clipboard manager <Ctrl>F1
-exec wl-paste -n -t text --watch clipman store --histpath="~/.cache/clipman.json" >> /tmp/clipman-log.txt 2>&1 &
+exec wl-paste -n -t text --watch clipman store --max-items=100 --histpath="~/.cache/clipman.json" >> /tmp/clipman-log.txt 2>&1 &
 
 # Polkit user agent (sudo gtk auth window)
 exec /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1
