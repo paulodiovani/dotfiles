@@ -34,6 +34,7 @@ local settings: OmniWMSettings = {
         ipcEnabled = true,
     },
     gestures = {
+        invertDirection = false,
         mouseResizeModifier = "command",
     },
     hotkeys = {
