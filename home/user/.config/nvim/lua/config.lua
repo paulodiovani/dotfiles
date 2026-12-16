@@ -1,5 +1,6 @@
 -- luacheck: globals vim
 require('modules.diagnostics')
+require('modules.exrc')
 
 ----------------------
 -- SETTINGS SECTION --
