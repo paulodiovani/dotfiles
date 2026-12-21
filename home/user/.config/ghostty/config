@@ -2,6 +2,7 @@ background-opacity = 0.95
 font-family = Source Code Pro
 font-size = 14
 keybind = clear
+quit-after-last-window-closed = true
 window-decoration = false
 
 # Clipboard
