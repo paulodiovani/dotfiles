@@ -1,4 +1,5 @@
 background-opacity = 0.95
+copy-on-select = primary
 font-family = Source Code Pro
 font-size = 14
 keybind = clear
