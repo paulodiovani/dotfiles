@@ -13,7 +13,8 @@ Mostly for `$HOME`
 
 ### All distros
 
-- ghostty
+- alacritty
+- ghostty (alternative terminal)
 - asdf-vm
 - autojump
 - awk
@@ -61,7 +62,6 @@ tinty sync
 
 ### Arch Linux
 
-- alacritty
 - base-devel
 
 ### macOS
@@ -80,6 +80,14 @@ tinty sync
 #### Extra settings
 
 ```bash
+# alacritty: the homebrew cask is disabled (fails Gatekeeper), install the .dmg from
+# https://github.com/alacritty/alacritty/releases
+# then remove the quarantine from the unsigned app
+xattr -d com.apple.quarantine /Applications/Alacritty.app
+
+# fix font blur in Alacritty
+defaults -currentHost write -g AppleFontSmoothing -int 0
+
 # move floating windows with Ctrl+Cmd+click and drag anywhere in the window
 defaults write -g NSWindowShouldDragOnGesture -bool true
 
