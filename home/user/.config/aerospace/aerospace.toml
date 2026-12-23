@@ -101,10 +101,10 @@ cmd-q = [] # Disable "close window"
 # end tell'
 # '''
 
-# Open a new Ghostty window (reuses the existing process via AppleScript)
-# If Ghostty is not running, AppleScript will launch it.
-cmd-enter = '''exec-and-forget osascript -e '
-  tell application "Ghostty" to new window'
+# Open a new Alacritty window (reuses the existing process, or launches it)
+cmd-enter = '''exec-and-forget \
+  /Applications/Alacritty.app/Contents/MacOS/alacritty msg create-window || \
+  open -na Alacritty
 '''
 
 

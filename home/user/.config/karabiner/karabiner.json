@@ -2606,19 +2606,6 @@
                         ]
                     },
                     {
-                        "description": "Command+Enter Opens a new Ghostty window",
-                        "manipulators": [
-                            {
-                                "from": {
-                                    "key_code": "return_or_enter",
-                                    "modifiers": { "mandatory": ["command"] }
-                                },
-                                "to": [{ "shell_command": "osascript -e 'tell application \"Ghostty\" to new window'" }],
-                                "type": "basic"
-                            }
-                        ]
-                    },
-                    {
                         "description": "Control+Command+Shift+Left/Right moves OmniWM column, or to monitor at edge",
                         "manipulators": [
                             {
