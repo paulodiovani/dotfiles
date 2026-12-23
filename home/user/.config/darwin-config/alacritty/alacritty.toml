@@ -24,6 +24,10 @@ mods = "Shift"
 [keyboard]
 bindings = [
   { key = "Slash", mods = "Control", chars = "\u001F" },
+  # Font size, by scancode since Shift changes the character: = - 0
+  { key = 24, mods = "Control|Shift", action = "IncreaseFontSize" },
+  { key = 27, mods = "Control|Shift", action = "DecreaseFontSize" },
+  { key = 29, mods = "Control|Shift", action = "ResetFontSize" },
 ]
 
 [selection]
