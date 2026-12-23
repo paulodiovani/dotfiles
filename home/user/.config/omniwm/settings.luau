@@ -16,8 +16,15 @@ local settings: OmniWMSettings = {
         },
     },
     borders = {
-        enabled = false,
-        width = 4.5,
+        -- #58595c, same as the niri border
+        color = {
+            alpha = 1,
+            blue = 0.361,
+            green = 0.349,
+            red = 0.345,
+        },
+        enabled = true,
+        width = 1,
     },
     focus = {
         crossesMonitorAtEdge = true,
