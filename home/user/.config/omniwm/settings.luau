@@ -362,10 +362,6 @@ local settings: OmniWMSettings = {
             id = "toggleQuakeTerminal",
         },
         {
-            binding = "Option+Shift+L",
-            id = "toggleWorkspaceLayout",
-        },
-        {
             binding = "Shift+Command+O",
             id = "toggleOverview",
         },
